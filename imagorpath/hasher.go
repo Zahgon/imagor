@@ -7,42 +7,26 @@ import (
 	"strings"
 )
 
-// StorageHasher define image key for storage
 type StorageHasher interface {
 	Hash(image string) string
 }
 
-// ResultStorageHasher define key for result storage
 type ResultStorageHasher interface {
 	HashResult(p Params) string
 }
 
-// StorageHasherFunc StorageHasher handler func
 type StorageHasherFunc func(image string) string
 
-// Hash implements StorageHasher interface
-func (h StorageHasherFunc) Hash(image string) string {
-	return h(image)
-}
+func (h StorageHasherFunc) Hash(image string) string { _ = "STUB: not implemented"; return "" }
 
-// ResultStorageHasherFunc ResultStorageHasher handler func
 type ResultStorageHasherFunc func(p Params) string
 
-// HashResult implements ResultStorageHasher interface
-func (h ResultStorageHasherFunc) HashResult(p Params) string {
-	return h(p)
-}
+func (h ResultStorageHasherFunc) HashResult(p Params) string { _ = "STUB: not implemented"; return "" }
 
-func hexDigestPath(path string) string {
-	var digest = sha1.Sum([]byte(path))
-	var hash = hex.EncodeToString(digest[:])
-	return hash[:2] + "/" + hash[2:4] + "/" + hash[4:]
-}
+func hexDigestPath(path string) string { _ = "STUB: not implemented"; return "" }
 
-// DigestStorageHasher StorageHasher using SHA digest
 var DigestStorageHasher = StorageHasherFunc(hexDigestPath)
 
-// DigestResultStorageHasher  ResultStorageHasher using SHA digest
 var DigestResultStorageHasher = ResultStorageHasherFunc(func(p Params) string {
 	if p.Path == "" {
 		p.Path = GeneratePath(p)
@@ -50,7 +34,6 @@ var DigestResultStorageHasher = ResultStorageHasherFunc(func(p Params) string {
 	return hexDigestPath(p.Path)
 })
 
-// SuffixResultStorageHasher  ResultStorageHasher using storage path with digest suffix
 var SuffixResultStorageHasher = ResultStorageHasherFunc(func(p Params) string {
 	if p.Path == "" {
 		p.Path = GeneratePath(p)
@@ -70,12 +53,11 @@ var SuffixResultStorageHasher = ResultStorageHasherFunc(func(p Params) string {
 				}
 			}
 		}
-		return p.Image[:dotIdx] + hash + ext // /abc/def.{digest}.jpg
+		return p.Image[:dotIdx] + hash + ext
 	}
-	return p.Image + hash // /abc/def.{digest}
+	return p.Image + hash
 })
 
-// SizeSuffixResultStorageHasher  ResultStorageHasher using storage path with digest and size suffix
 var SizeSuffixResultStorageHasher = ResultStorageHasherFunc(func(p Params) string {
 	if p.Path == "" {
 		p.Path = GeneratePath(p)
@@ -98,7 +80,7 @@ var SizeSuffixResultStorageHasher = ResultStorageHasherFunc(func(p Params) strin
 				}
 			}
 		}
-		return p.Image[:dotIdx] + hash + ext // /abc/def.{digest}_{width}x{height}.jpg
+		return p.Image[:dotIdx] + hash + ext
 	}
-	return p.Image + hash // /abc/def.{digest}_{width}x{height}
+	return p.Image + hash
 })

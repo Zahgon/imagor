@@ -1,203 +1,65 @@
 package httploader
 
 import (
-	"crypto/tls"
 	"net"
 	"net/http"
-	"net/url"
-	"strings"
 )
 
-// Option HTTPLoader option
 type Option func(h *HTTPLoader)
 
-// WithTransport with custom http.RoundTripper transport option
 func WithTransport(transport http.RoundTripper) Option {
-	return func(h *HTTPLoader) {
-		if transport != nil {
-			h.Transport = transport
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithProxyTransport with random proxy rotation option for selected proxy URLs
 func WithProxyTransport(proxyURLs, hosts string) Option {
-	return func(h *HTTPLoader) {
-		if proxyURLs != "" {
-			if t, ok := h.Transport.(*http.Transport); ok {
-				t.Proxy = randomProxyFunc(proxyURLs, hosts)
-				h.Transport = t
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithInsecureSkipVerifyTransport with insecure HTTPs option
 func WithInsecureSkipVerifyTransport(enabled bool) Option {
-	return func(h *HTTPLoader) {
-		if enabled {
-			if t, ok := h.Transport.(*http.Transport); ok {
-				t.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
-				h.Transport = t
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithForwardHeaders with forward selected request headers option
-func WithForwardHeaders(headers ...string) Option {
-	return func(h *HTTPLoader) {
-		for _, raw := range headers {
-			splits := strings.Split(raw, ",")
-			for _, header := range splits {
-				header = strings.TrimSpace(header)
-				if len(header) > 0 {
-					h.ForwardHeaders = append(h.ForwardHeaders, header)
-				}
-			}
-		}
-	}
-}
+func WithForwardHeaders(headers ...string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithOverrideResponseHeaders with override selected response headers option
 func WithOverrideResponseHeaders(headers ...string) Option {
-	return func(h *HTTPLoader) {
-		for _, raw := range headers {
-			splits := strings.Split(raw, ",")
-			for _, header := range splits {
-				header = strings.TrimSpace(header)
-				if len(header) > 0 {
-					h.OverrideResponseHeaders = append(h.OverrideResponseHeaders, header)
-				}
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithForwardClientHeaders with forward browser request headers option
-func WithForwardClientHeaders(enabled bool) Option {
-	return func(h *HTTPLoader) {
-		if enabled {
-			h.ForwardHeaders = []string{"*"}
-		}
-	}
-}
+func WithForwardClientHeaders(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithOverrideHeader with override request header with name value pair option
-func WithOverrideHeader(name, value string) Option {
-	return func(h *HTTPLoader) {
-		h.OverrideHeaders[name] = value
-	}
-}
+func WithOverrideHeader(name, value string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithAllowedSources with allowed source hosts option.
-// Accept csv wth glob pattern e.g. *.google.com,*.github.com
-func WithAllowedSources(hosts ...string) Option {
-	return func(h *HTTPLoader) {
-		for _, raw := range hosts {
-			splits := strings.Split(raw, ",")
-			for _, host := range splits {
-				host = strings.TrimSpace(host)
-				if len(host) > 0 {
-					h.AllowedSources = append(h.AllowedSources,
-						NewHostPatternAllowedSource(host))
-				}
-			}
-		}
-	}
-}
+func WithAllowedSources(hosts ...string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 func WithAllowedSourceRegexps(patterns ...string) Option {
-	return func(h *HTTPLoader) {
-		for _, pat := range patterns {
-			if as, err := NewRegexpAllowedSource(pat); pat != "" && err == nil {
-				h.AllowedSources = append(h.AllowedSources, as)
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithMaxAllowedSize with maximum allowed size option
-func WithMaxAllowedSize(maxAllowedSize int) Option {
-	return func(h *HTTPLoader) {
-		if maxAllowedSize > 0 {
-			h.MaxAllowedSize = maxAllowedSize
-		}
-	}
-}
+func WithMaxAllowedSize(maxAllowedSize int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithUserAgent with custom user agent option
-func WithUserAgent(userAgent string) Option {
-	return func(h *HTTPLoader) {
-		if userAgent != "" {
-			h.UserAgent = userAgent
-		}
-	}
-}
+func WithUserAgent(userAgent string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithAccept with accepted content type option
-func WithAccept(contentType string) Option {
-	return func(h *HTTPLoader) {
-		if contentType != "" {
-			h.Accept = contentType
-		}
-	}
-}
+func WithAccept(contentType string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDefaultScheme with default URL scheme option https or http, if not specified
-func WithDefaultScheme(scheme string) Option {
-	return func(h *HTTPLoader) {
-		if scheme != "" {
-			h.DefaultScheme = scheme
-		}
-	}
-}
+func WithDefaultScheme(scheme string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithBaseURL with base URL option for valid URL string
-func WithBaseURL(baseURL string) Option {
-	return func(h *HTTPLoader) {
-		if baseURL != "" {
-			if u, err := url.Parse(baseURL); err == nil {
-				h.BaseURL = u
-			}
-		}
-	}
-}
+func WithBaseURL(baseURL string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithBlockLoopbackNetworks with option to reject HTTP connections
-// to loopback network IP addresses
-func WithBlockLoopbackNetworks(enabled bool) Option {
-	return func(h *HTTPLoader) {
-		if enabled {
-			h.BlockLoopbackNetworks = true
-		}
-	}
-}
+func WithBlockLoopbackNetworks(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithBlockLinkLocalNetworks with option to reject HTTP connections
-// to link local IP addresses
 func WithBlockLinkLocalNetworks(enabled bool) Option {
-	return func(h *HTTPLoader) {
-		if enabled {
-			h.BlockLinkLocalNetworks = true
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithBlockPrivateNetworks with option to reject HTTP connections
-// to private network IP addresses
-func WithBlockPrivateNetworks(enabled bool) Option {
-	return func(h *HTTPLoader) {
-		if enabled {
-			h.BlockPrivateNetworks = true
-		}
-	}
-}
+func WithBlockPrivateNetworks(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithBlockNetworks with option to reject
-// HTTP connections to a configurable list of networks
 func WithBlockNetworks(networks ...*net.IPNet) Option {
-	return func(h *HTTPLoader) {
-		h.BlockNetworks = networks
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }

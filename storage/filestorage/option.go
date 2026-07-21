@@ -1,81 +1,25 @@
 package filestorage
 
 import (
-	"os"
 	"regexp"
-	"strconv"
-	"strings"
 	"time"
 )
 
-// Option FileStorage option
 type Option func(h *FileStorage)
 
-// WithPathPrefix with path prefix option
-func WithPathPrefix(prefix string) Option {
-	return func(s *FileStorage) {
-		if prefix != "" {
-			prefix = "/" + strings.Trim(prefix, "/")
-			if prefix != "/" {
-				prefix += "/"
-			}
-			s.PathPrefix = prefix
-		}
-	}
-}
+func WithPathPrefix(prefix string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithBlacklist with regexp path blacklist option
-func WithBlacklist(blacklist *regexp.Regexp) Option {
-	return func(s *FileStorage) {
-		if blacklist != nil {
-			s.Blacklists = append(s.Blacklists, blacklist)
-		}
-	}
-}
+func WithBlacklist(blacklist *regexp.Regexp) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMkdirPermission with mkdir permission option
-func WithMkdirPermission(perm string) Option {
-	return func(h *FileStorage) {
-		if perm != "" {
-			if fm, err := strconv.ParseUint(perm, 0, 32); err == nil {
-				h.MkdirPermission = os.FileMode(fm)
-			}
-		}
-	}
-}
+func WithMkdirPermission(perm string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithWritePermission with write permission option
-func WithWritePermission(perm string) Option {
-	return func(h *FileStorage) {
-		if perm != "" {
-			if fm, err := strconv.ParseUint(perm, 0, 32); err == nil {
-				h.WritePermission = os.FileMode(fm)
-			}
-		}
-	}
-}
+func WithWritePermission(perm string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithSaveErrIfExists with save error if exists option
 func WithSaveErrIfExists(saveErrIfExists bool) Option {
-	return func(h *FileStorage) {
-		h.SaveErrIfExists = saveErrIfExists
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithSafeChars with safe chars option
-func WithSafeChars(chars string) Option {
-	return func(h *FileStorage) {
-		if chars != "" {
-			h.SafeChars = chars
-		}
-	}
-}
+func WithSafeChars(chars string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithExpiration with modified time expiration option
-func WithExpiration(exp time.Duration) Option {
-	return func(h *FileStorage) {
-		if exp > 0 {
-			h.Expiration = exp
-		}
-	}
-}
+func WithExpiration(exp time.Duration) Option { _ = "STUB: not implemented"; return *new(Option) }

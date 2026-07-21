@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	// Create a Go image
+
 	resp, err := http.Get("https://raw.githubusercontent.com/cshum/imagor/master/testdata/gopher.png")
 	if err != nil {
 		log.Fatalf("Failed to fetch image: %v", err)
@@ -23,7 +23,6 @@ func main() {
 	nrgba := img.(*image.NRGBA)
 	size := nrgba.Rect.Size()
 
-	// Create vips.Image from Go image
 	image, err := vips.NewImageFromMemory(nrgba.Pix, size.X, size.Y, 4)
 	if err != nil {
 		log.Fatalf("Failed to load image: %v", err)
@@ -35,7 +34,7 @@ func main() {
 		log.Fatalf("Failed to resize image: %v", err)
 	}
 	err = image.Flatten(&vips.FlattenOptions{
-		Background: []float64{255, 255, 0}, // yellow background
+		Background: []float64{255, 255, 0},
 	})
 	if err != nil {
 		log.Fatalf("Failed to flatten image: %v", err)

@@ -1,273 +1,71 @@
 package vipsprocessor
 
 import (
-	"strings"
 	"time"
 
 	"github.com/cshum/imagor"
 	"go.uber.org/zap"
 )
 
-// Option Processor option
 type Option func(v *Processor)
 
-// WithFilter with filer option of name and FilterFunc pair
 func WithFilter(name string, filter FilterFunc) Option {
-	return func(v *Processor) {
-		v.Filters[name] = filter
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithDetector appends a region Detector to the processor.
-// Multiple detectors can be added; their results are merged for smart crop,
-// draw_detections(), and redact() filters.
-func WithDetector(d imagor.Detector) Option {
-	return func(v *Processor) {
-		v.Detectors = append(v.Detectors, d)
-	}
-}
+func WithDetector(d imagor.Detector) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDetectors appends multiple Detectors to the processor at once.
-func WithDetectors(ds ...imagor.Detector) Option {
-	return func(v *Processor) {
-		v.Detectors = append(v.Detectors, ds...)
-	}
-}
+func WithDetectors(ds ...imagor.Detector) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDetectorProbeSize sets the maximum dimension (width or height) of the
-// downscaled probe image passed to the Detector for smart crop detection.
-// Keeping the probe small (~400 px) gives roughly a 10x speed-up over
-// full-resolution detection with negligible loss in crop precision. Defaults to 400.
-func WithDetectorProbeSize(size int) Option {
-	return func(v *Processor) {
-		if size > 0 {
-			v.DetectorProbeSize = size
-		}
-	}
-}
+func WithDetectorProbeSize(size int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDisableBlur with disable blur option
-func WithDisableBlur(disabled bool) Option {
-	return func(v *Processor) {
-		v.DisableBlur = disabled
-	}
-}
+func WithDisableBlur(disabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDisableFilters with disable filters option
-func WithDisableFilters(filters ...string) Option {
-	return func(v *Processor) {
-		for _, raw := range filters {
-			splits := strings.Split(raw, ",")
-			for _, name := range splits {
-				name = strings.TrimSpace(name)
-				if len(name) > 0 {
-					v.DisableFilters = append(v.DisableFilters, name)
-				}
-			}
-		}
-	}
-}
+func WithDisableFilters(filters ...string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMozJPEG with MozJPEG option. Require MozJPEG to be installed
-func WithMozJPEG(enabled bool) Option {
-	return func(v *Processor) {
-		v.MozJPEG = enabled
-	}
-}
+func WithMozJPEG(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithStripMetadata with strip all metadata from image option
-func WithStripMetadata(enabled bool) Option {
-	return func(v *Processor) {
-		v.StripMetadata = enabled
-	}
-}
+func WithStripMetadata(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithStripColorProfile strips embedded ICC color profiles from output images.
-func WithStripColorProfile(enabled bool) Option {
-	return func(v *Processor) {
-		v.StripColorProfile = enabled
-	}
-}
+func WithStripColorProfile(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithAvifSpeed with avif speed option
-func WithAvifSpeed(avifSpeed int) Option {
-	return func(v *Processor) {
-		if avifSpeed >= 0 && avifSpeed <= 9 {
-			v.AvifSpeed = avifSpeed
-		}
-	}
-}
+func WithAvifSpeed(avifSpeed int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithVectorDisableTargets sets the libvips vector target disable bitmask.
-// This matches the semantics of the native VIPS_VECTOR environment variable.
-func WithVectorDisableTargets(targets int64) Option {
-	return func(v *Processor) {
-		v.VectorDisableTargets = targets
-	}
-}
+func WithVectorDisableTargets(targets int64) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxFilterOps with maximum number of filter operations option
-func WithMaxFilterOps(num int) Option {
-	return func(v *Processor) {
-		if num != 0 {
-			v.MaxFilterOps = num
-		}
-	}
-}
+func WithMaxFilterOps(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxAnimationFrames with maximum count of animation frames option
-func WithMaxAnimationFrames(num int) Option {
-	return func(v *Processor) {
-		if num != 0 {
-			v.MaxAnimationFrames = num
-		}
-	}
-}
+func WithMaxAnimationFrames(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithConcurrency with libvips concurrency option
-func WithConcurrency(num int) Option {
-	return func(v *Processor) {
-		if num != 0 {
-			v.Concurrency = num
-		}
-	}
-}
+func WithConcurrency(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxCacheFiles with libvips max cache files option
-func WithMaxCacheFiles(num int) Option {
-	return func(v *Processor) {
-		if num > 0 {
-			v.MaxCacheFiles = num
-		}
-	}
-}
+func WithMaxCacheFiles(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxCacheSize with libvips max cache size option
-func WithMaxCacheSize(num int) Option {
-	return func(v *Processor) {
-		if num > 0 {
-			v.MaxCacheSize = num
-		}
-	}
-}
+func WithMaxCacheSize(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxCacheMem with libvips max cache mem option
-func WithMaxCacheMem(num int) Option {
-	return func(v *Processor) {
-		if num > 0 {
-			v.MaxCacheMem = num
-		}
-	}
-}
+func WithMaxCacheMem(num int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithLogger with logger option
-func WithLogger(logger *zap.Logger) Option {
-	return func(v *Processor) {
-		if logger != nil {
-			v.Logger = logger
-		}
-	}
-}
+func WithLogger(logger *zap.Logger) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDebug with debug option
-func WithDebug(debug bool) Option {
-	return func(v *Processor) {
-		v.Debug = debug
-	}
-}
+func WithDebug(debug bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxWidth with maximum width option
-func WithMaxWidth(width int) Option {
-	return func(v *Processor) {
-		if width > 0 {
-			v.MaxWidth = width
-		}
-	}
-}
+func WithMaxWidth(width int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxHeight with maximum height option
-func WithMaxHeight(height int) Option {
-	return func(v *Processor) {
-		if height > 0 {
-			v.MaxHeight = height
-		}
-	}
-}
+func WithMaxHeight(height int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMaxResolution with maximum resolution option
-func WithMaxResolution(res int) Option {
-	return func(v *Processor) {
-		if res > 0 {
-			v.MaxResolution = res
-		}
-	}
-}
+func WithMaxResolution(res int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithForceBmpFallback force with BMP fallback
-func WithForceBmpFallback() Option {
-	return func(v *Processor) {
-		v.FallbackFunc = v.bmpFallbackFunc
-	}
-}
+func WithForceBmpFallback() Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithUnlimited with unlimited option that remove all denial of service limits
-func WithUnlimited(unlimited bool) Option {
-	return func(v *Processor) {
-		v.Unlimited = unlimited
-	}
-}
+func WithUnlimited(unlimited bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCacheSize sets the overlay cache memory budget in bytes.
-// Set to 0 (default) to disable the overlay cache.
-// The cache stores decoded raw pixel data (via WriteToMemory) keyed by overlay URL,
-// so one entry serves all requested sizes within CacheMaxWidth/Height.
-func WithCacheSize(size int64) Option {
-	return func(v *Processor) {
-		v.CacheSize = size
-	}
-}
+func WithCacheSize(size int64) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCacheMaxWidth sets the maximum width for cached overlay images.
-// Overlays wider than this are not cached. Defaults to 2400.
-func WithCacheMaxWidth(width int) Option {
-	return func(v *Processor) {
-		if width > 0 {
-			v.CacheMaxWidth = width
-		}
-	}
-}
+func WithCacheMaxWidth(width int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCacheMaxHeight sets the maximum height for cached images.
-// Images taller than this bypass the cache. Defaults to 2000.
-func WithCacheMaxHeight(height int) Option {
-	return func(v *Processor) {
-		if height > 0 {
-			v.CacheMaxHeight = height
-		}
-	}
-}
+func WithCacheMaxHeight(height int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCacheFormat sets the storage format for cached image entries.
-// BlobTypeMemory (default, zero value): raw pixels via WriteToMemory — fastest cache-hit,
-// most memory per entry (~68 KB for a 117×150 RGBA image).
-// BlobTypePNG: lossless PNG compression — ~6.6× smaller, pixel-identical quality, slightly slower hit.
-// BlobTypeWEBP: lossy WebP compression — ~17× smaller, slight generation loss vs no-cache, slightly slower hit.
-// Use BlobTypePNG for lossless compression with more cache capacity.
-// Use BlobTypeWEBP for maximum cache density when slight quality difference is acceptable.
-func WithCacheFormat(format imagor.BlobType) Option {
-	return func(v *Processor) {
-		v.CacheFormat = format
-	}
-}
+func WithCacheFormat(format imagor.BlobType) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCacheTTL sets the TTL for image cache entries.
-// After the TTL expires, the entry is evicted and the image is re-fetched from source.
-// Set to 0 (default) for no expiry — entries are evicted only by memory pressure (LRU).
-// Use this when source images may change at the same URL (e.g. mutable assets).
-func WithCacheTTL(ttl time.Duration) Option {
-	return func(v *Processor) {
-		if ttl > 0 {
-			v.CacheTTL = ttl
-		}
-	}
-}
+func WithCacheTTL(ttl time.Duration) Option { _ = "STUB: not implemented"; return *new(Option) }

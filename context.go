@@ -2,7 +2,6 @@ package imagor
 
 import (
 	"context"
-	"errors"
 	"sync"
 	"time"
 )
@@ -21,78 +20,37 @@ type imagorContextRef struct {
 	Blob *Blob
 }
 
-func (r *imagorContextRef) Defer(fn func()) {
-	r.l.Lock()
-	r.funcs = append(r.funcs, fn)
-	r.l.Unlock()
-}
+func (r *imagorContextRef) Defer(fn func()) { _ = "STUB: not implemented"; return }
 
-func (r *imagorContextRef) Done() {
-	r.l.Lock()
-	for _, fn := range r.funcs {
-		fn()
-	}
-	r.funcs = nil
-	r.l.Unlock()
-}
+func (r *imagorContextRef) Done() { _ = "STUB: not implemented"; return }
 
-// withContext context with imagor defer handling and cache
 func withContext(ctx context.Context) context.Context {
-	if r, ok := ctx.Value(imagorContextKey).(*imagorContextRef); ok && r != nil {
-		return ctx
-	}
-	r := &imagorContextRef{}
-	ctx = context.WithValue(ctx, imagorContextKey, r)
-	go func() {
-		<-ctx.Done()
-		r.Done()
-	}()
-	return ctx
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
-func mustContextRef(ctx context.Context) *imagorContextRef {
-	if r, ok := ctx.Value(imagorContextKey).(*imagorContextRef); ok && r != nil {
-		return r
-	}
-	panic(errors.New("not imagor context"))
-}
+func mustContextRef(ctx context.Context) *imagorContextRef { _ = "STUB: not implemented"; return nil }
 
-// contextDefer add func to context, defer called at the end of request
-func contextDefer(ctx context.Context, fn func()) {
-	mustContextRef(ctx).Defer(fn)
-}
+func contextDefer(ctx context.Context, fn func()) { _ = "STUB: not implemented"; return }
 
 type detachedContext struct {
 	ctx context.Context
 }
 
 func (detachedContext) Deadline() (time.Time, bool) {
-	return time.Time{}, false
+	_ = "STUB: not implemented"
+	return *new(time.Time), false
 }
 
-func (detachedContext) Done() <-chan struct{} {
-	return nil
-}
+func (detachedContext) Done() <-chan struct{} { _ = "STUB: not implemented"; return nil }
 
-func (detachedContext) Err() error {
-	return nil
-}
+func (detachedContext) Err() error { _ = "STUB: not implemented"; return nil }
 
-func (d detachedContext) Value(key any) any {
-	if key == detachContextKey {
-		return true
-	}
-	return d.ctx.Value(key)
-}
+func (d detachedContext) Value(key any) any { _ = "STUB: not implemented"; return *new(any) }
 
-// detachContext returns a context that keeps all the values of its parent context
-// but detaches from cancellation and timeout
 func detachContext(ctx context.Context) context.Context {
-	return detachedContext{ctx: ctx}
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
-// isDetached returns if context is detached
-func isDetached(ctx context.Context) bool {
-	_, ok := ctx.Value(detachContextKey).(bool)
-	return ok
-}
+func isDetached(ctx context.Context) bool { _ = "STUB: not implemented"; return false }

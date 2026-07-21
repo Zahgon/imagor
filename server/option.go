@@ -4,121 +4,44 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/rs/cors"
 	"go.uber.org/zap"
 )
 
-// Option Server option
 type Option func(s *Server)
 
-// WithAddr with server address with port option
-func WithAddr(addr string) Option {
-	return func(s *Server) {
-		s.Addr = addr
-	}
-}
+func WithAddr(addr string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithAddress with server address option
-func WithAddress(address string) Option {
-	return func(s *Server) {
-		s.Address = address
-	}
-}
+func WithAddress(address string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithPort with port option
-func WithPort(port int) Option {
-	return func(s *Server) {
-		s.Port = port
-	}
-}
+func WithPort(port int) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithLogger with logger option
-func WithLogger(logger *zap.Logger) Option {
-	return func(s *Server) {
-		if logger != nil {
-			s.Logger = logger
-		}
-	}
-}
+func WithLogger(logger *zap.Logger) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMiddleware with HTTP middleware option
 func WithMiddleware(middleware func(http.Handler) http.Handler) Option {
-	return func(s *Server) {
-		if middleware != nil {
-			s.Handler = middleware(s.Handler)
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithPathPrefix with path prefix option
-func WithPathPrefix(prefix string) Option {
-	return func(s *Server) {
-		s.PathPrefix = prefix
-	}
-}
+func WithPathPrefix(prefix string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithCORS with CORS option
-func WithCORS(enabled bool) Option {
-	return func(s *Server) {
-		if enabled {
-			s.Handler = cors.Default().Handler(s.Handler)
-		}
-	}
-}
+func WithCORS(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithDebug with debug option
-func WithDebug(debug bool) Option {
-	return func(s *Server) {
-		s.Debug = debug
-	}
-}
+func WithDebug(debug bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithSentry with sentry option
-func WithSentry(dsn string) Option {
-	return func(s *Server) {
-		s.SentryDsn = dsn
-	}
-}
+func WithSentry(dsn string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithStartupTimeout with server startup timeout option
 func WithStartupTimeout(timeout time.Duration) Option {
-	return func(s *Server) {
-		if timeout > 0 {
-			s.StartupTimeout = timeout
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithShutdownTimeout with server shutdown timeout option
 func WithShutdownTimeout(timeout time.Duration) Option {
-	return func(s *Server) {
-		if timeout > 0 {
-			s.ShutdownTimeout = timeout
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-// WithStripQueryString with strip query string option
-func WithStripQueryString(enabled bool) Option {
-	return func(s *Server) {
-		if enabled {
-			s.Handler = stripQueryStringHandler(s.Handler)
-		}
-	}
-}
+func WithStripQueryString(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithAccessLog with server access log option
-func WithAccessLog(enabled bool) Option {
-	return func(s *Server) {
-		if enabled {
-			s.Handler = s.accessLogHandler(s.Handler)
-		}
-	}
-}
+func WithAccessLog(enabled bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-// WithMetrics with server metrics option
-func WithMetrics(metrics Metrics) Option {
-	return func(s *Server) {
-		s.Metrics = metrics
-	}
-}
+func WithMetrics(metrics Metrics) Option { _ = "STUB: not implemented"; return *new(Option) }
